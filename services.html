@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Pricing — Lovely Nails Ocala, FL</title>
+  <meta name="description" content="Full service menu and pricing for Lovely Nails in Ocala, FL — manicures, pedicures, acrylic sets, gel extensions, nail art, and waxing. No surprises at checkout." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    html,body{overflow-x:hidden;}
+    body{background:#F9F6F2;color:#1a1714;font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+    img{max-width:100%;}
+    body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;}
+    h1,h2,.h-display{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-optical-sizing:auto;letter-spacing:-0.015em !important;}
+    h3,h4{font-family:'Outfit',system-ui,sans-serif;}
+    #nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.5rem 5vw;transition:background 0.4s,padding 0.4s,box-shadow 0.4s;}
+    #nav.scrolled{background:rgba(249,246,242,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:1rem 5vw;border-bottom:1px solid rgba(192,120,64,0.14);box-shadow:0 2px 24px rgba(101,62,24,0.07);}
+    .nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo-main{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:600;color:#1a1714;letter-spacing:-0.01em;display:block;}
+    .nav-logo-sub{font-size:0.6rem;letter-spacing:0.24em;text-transform:uppercase;color:#C07840;font-weight:700;display:block;margin-top:4px;}
+    .nav-link{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#7A6960;text-decoration:none;position:relative;transition:color 0.25s;}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#C07840;transition:width 0.3s cubic-bezier(0.16,1,0.3,1);}
+    .nav-link:hover,.nav-link.active{color:#1a1714;}
+    .nav-link:hover::after,.nav-link.active::after{width:100%;}
+    .btn-call{display:inline-flex;align-items:center;gap:0.5rem;background:#C07840;color:#fff;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;font-weight:700;padding:0.65rem 1.35rem;border-radius:2px;text-decoration:none;transition:background 0.25s,transform 0.2s,box-shadow 0.25s;}
+    .btn-call:hover{background:#9E5E28;transform:translateY(-1px);box-shadow:0 6px 22px rgba(158,94,40,0.32);}
+    .btn-call:active{transform:scale(0.98);}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+    .nav-call-icon{display:none;align-items:center;justify-content:center;width:42px;height:42px;background:#C07840;border-radius:3px;color:#fff;transition:background 0.25s,transform 0.2s;}
+    .nav-call-icon:active{transform:scale(0.94);}
+    .social-link{width:38px;height:38px;border:1px solid rgba(249,246,242,0.16);border-radius:3px;display:flex;align-items:center;justify-content:center;color:rgba(249,246,242,0.7);transition:color 0.25s,border-color 0.25s,transform 0.2s;}
+    .social-link:hover{color:#fff;border-color:#C07840;transform:translateY(-2px);}
+    .rev{opacity:0;transform:translateY(24px);transition:opacity 0.75s cubic-bezier(0.16,1,0.3,1),transform 0.75s cubic-bezier(0.16,1,0.3,1);}
+    .rev.in{opacity:1;transform:none;}
+    .rev-d1{transition-delay:0.1s;}.rev-d2{transition-delay:0.22s;}.rev-d3{transition-delay:0.38s;}
+    .img-z{overflow:hidden;}.img-z img{transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);display:block;width:100%;height:100%;object-fit:cover;}
+    .img-z:hover img{transform:scale(1.045);}
+    .svc-item{display:flex;justify-content:space-between;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid rgba(192,120,64,0.14);transition:padding-left 0.3s;}
+    .svc-item:hover{padding-left:0.5rem;}
+    .svc-item:last-child{border-bottom:none;}
+    #mob-menu{display:none;position:fixed;inset:0;z-index:45;background:#F9F6F2;padding:6rem 2rem 2rem;flex-direction:column;}
+    #mob-menu.open{display:flex;}
+    body.no-scroll{overflow:hidden;}
+    @media(max-width:767px){
+      .nav-links,.nav-cta{display:none!important;}.hamburger{display:block!important;}.nav-call-icon{display:inline-flex!important;}
+      #svc-layout{grid-template-columns:1fr!important;gap:3rem 0!important;}
+      #ph-grid{grid-template-columns:1fr!important;}
+      #foot-grid{grid-template-columns:1fr 1fr!important;gap:2rem!important;}
+    }
+    @media(max-width:480px){
+      #foot-grid{grid-template-columns:1fr!important;}
+      .btn-call{font-size:0.875rem!important;padding:0.9rem 1.5rem!important;}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" style="text-decoration:none;line-height:1;">
+      <span class="nav-logo-main">Lovely Nails</span>
+      <span class="nav-logo-sub">Nail Studio · Ocala, FL</span>
+    </a>
+    <div class="nav-links" style="display:flex;align-items:center;gap:2.25rem;">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="services.html" class="nav-link active">Services</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="tel:+13522611484" class="btn-call nav-cta">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (352) 261-1484
+      </a>
+      <a href="tel:+13522611484" class="nav-call-icon" aria-label="Call Lovely Nails">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <button class="hamburger" onclick="toggleMob()" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1714" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+<div id="mob-menu">
+  <div style="display:flex;flex-direction:column;gap:1.5rem;flex:1;">
+    <a href="index.html" style="font-size:2rem;font-weight:800;color:#1a1714;text-decoration:none;letter-spacing:-0.02em;">Home</a>
+    <a href="about.html" style="font-size:2rem;font-weight:800;color:#1a1714;text-decoration:none;letter-spacing:-0.02em;">About</a>
+    <a href="services.html" style="font-size:2rem;font-weight:800;color:#C07840;text-decoration:none;letter-spacing:-0.02em;">Services</a>
+    <a href="gallery.html" style="font-size:2rem;font-weight:800;color:#1a1714;text-decoration:none;letter-spacing:-0.02em;">Gallery</a>
+    <a href="contact.html" style="font-size:2rem;font-weight:800;color:#1a1714;text-decoration:none;letter-spacing:-0.02em;">Contact</a>
+  </div>
+  <div style="border-top:1px solid rgba(192,120,64,0.2);padding-top:1.75rem;display:flex;flex-direction:column;gap:1.25rem;">
+    <a href="tel:+13522611484" class="btn-call" style="font-size:1rem;padding:1rem 1.75rem;">Call to Book · (352) 261-1484</a>
+    <div style="display:flex;gap:0.75rem;">
+      <a href="https://www.facebook.com/lovelynails1484/" target="_blank" rel="noopener" aria-label="Lovely Nails on Facebook" style="width:42px;height:42px;border:1px solid rgba(26,23,20,0.14);border-radius:3px;display:flex;align-items:center;justify-content:center;color:#7A6960;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.55-.14-2.84-.14C12.1 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/lovelynails_ocala/" target="_blank" rel="noopener" aria-label="Lovely Nails on Instagram" style="width:42px;height:42px;border:1px solid rgba(26,23,20,0.14);border-radius:3px;display:flex;align-items:center;justify-content:center;color:#7A6960;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section style="padding:10rem 5vw 5rem;background:#F9F6F2;">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1.5rem;" class="rev">
+      <div style="width:32px;height:1px;background:#C07840;"></div>
+      <span style="font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:#C07840;font-weight:700;">Services &amp; Pricing</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;" id="ph-grid">
+      <h1 style="font-size:clamp(2.75rem,5vw,5rem);font-weight:600;line-height:1.06;color:#1a1714;text-wrap:balance;" class="rev rev-d1">
+        Every service<br/><span style="color:#C07840;">worth every dollar</span>
+      </h1>
+      <p style="font-size:1rem;line-height:1.78;color:#4A3D35;max-width:46ch;padding-bottom:0.5rem;font-weight:400;" class="rev rev-d2">
+        No surprises at checkout. Prices below are our standard rates — call ahead for custom nail art quotes. Walk-ins welcome, appointments preferred.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES LAYOUT -->
+<section style="padding:0 5vw 7.5rem;">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div id="svc-layout" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem 6rem;align-items:start;">
+
+      <!-- MANICURES -->
+      <div class="rev">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.375rem;border-bottom:2px solid #C07840;">
+          <div style="width:38px;height:38px;background:#C07840;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 15c0 1.7 1.3 3 3 3h6c1.7 0 3-1.3 3-3V9c0-1.7-1.3-3-3-3H9C7.3 6 6 7.3 6 9v6z"/><path d="M12 3v3M9 3.5L10.5 6M15 3.5L13.5 6"/></svg>
+          </div>
+          <h2 style="font-size:1.625rem;font-weight:700;color:#1a1714;">Manicures</h2>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Classic Manicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Shape, cuticle care, regular polish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$20</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Gel Manicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Chip-free, long-wearing gel polish — 2–3 weeks</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$35</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Gel French Manicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Classic white tips with gel finish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$40</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Spa Manicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Exfoliation, mask, extended massage, polish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$35</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Gel Removal</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Safe soak-off, no damage to nail bed</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$10</span>
+        </div>
+      </div>
+
+      <!-- PEDICURES -->
+      <div class="rev rev-d1">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.375rem;border-bottom:2px solid #1a1714;">
+          <div style="width:38px;height:38px;background:#1a1714;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C07840" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v9c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg>
+          </div>
+          <h2 style="font-size:1.625rem;font-weight:700;color:#1a1714;">Pedicures</h2>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Classic Pedicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Soak, trim, shape, massage, regular polish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$30</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Gel Pedicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Long-lasting gel polish finish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$45</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">French Tip Gel Pedicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Classic French with gel durability</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$57</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Callus Removal Pedicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Deep soak, callus removal, extended massage, polish</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$45+</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Spa Pedicure</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Paraffin wax, sugar scrub, mask, extended massage</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$55</span>
+        </div>
+      </div>
+
+      <!-- ACRYLIC / GEL EXTENSIONS -->
+      <div class="rev">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.375rem;border-bottom:2px solid #C07840;">
+          <div style="width:38px;height:38px;background:#C07840;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h2 style="font-size:1.625rem;font-weight:700;color:#1a1714;">Acrylic &amp; Extensions</h2>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Acrylic Full Set</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Sculpted extensions — your shape, your length, zero lifting</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $45</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Acrylic Fill</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">2–3 week maintenance fill</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $30</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Gel Full Set</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Builder gel extensions, natural look and feel</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $55</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">French Acrylic Full Set</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Pink and white sculpted French</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $55</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Acrylic Removal</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Safe removal with nail care included</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$15</span>
+        </div>
+      </div>
+
+      <!-- NAIL ART & ADD-ONS -->
+      <div class="rev rev-d1">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.375rem;border-bottom:2px solid #1a1714;">
+          <div style="width:38px;height:38px;background:#1a1714;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C07840" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <h2 style="font-size:1.625rem;font-weight:700;color:#1a1714;">Nail Art &amp; Add-Ons</h2>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Nail Art (per nail)</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Florals, gems, geometric designs — show us your reference</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$2–5+</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">3D Flower Art</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Sculpted acrylic or gel floral nail art</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $5/nail</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Ombré / Gradient</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Custom color blend per your vision</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">From $10</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Nail Repair (per nail)</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Fix a break before it gets worse</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$3–5</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Eyebrow Waxing</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Clean shape, defined arch</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$12</span>
+        </div>
+        <div class="svc-item">
+          <div><div style="font-size:1rem;font-weight:600;color:#1a1714;">Eyebrow + Lip Wax</div><div style="font-size:0.825rem;color:#7A6960;margin-top:2px;font-weight:400;">Brow shape and upper lip combo</div></div>
+          <span style="font-size:0.9rem;color:#C07840;white-space:nowrap;margin-left:1rem;font-weight:700;">$18</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRICING NOTE -->
+    <div style="margin-top:4rem;padding:2.25rem 2.75rem;background:#fff;border:1px solid rgba(192,120,64,0.16);border-left:3px solid #C07840;border-radius:3px;" class="rev">
+      <p style="font-size:0.9375rem;line-height:1.78;color:#4A3D35;max-width:70ch;font-weight:400;">
+        <strong style="color:#1a1714;font-weight:700;">Prices may vary</strong> based on nail length, shape complexity, or custom art detail. Call us at <a href="tel:+13522611484" style="color:#C07840;text-decoration:none;font-weight:700;">(352) 261-1484</a> for a quote — especially for full nail art sets, special occasions, or anything you've seen on Instagram you'd like recreated.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO IMAGE BREAK -->
+<section style="height:52vh;position:relative;overflow:hidden;">
+  <img src="https://images.pexels.com/photos/6135680/pexels-photo-6135680.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Nail technician at work" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+  <div style="position:absolute;inset:0;background:rgba(26,23,20,0.58);display:flex;align-items:center;justify-content:center;">
+    <div style="text-align:center;max-width:620px;padding:0 2rem;" class="rev">
+      <p style="font-size:clamp(1.625rem,2.75vw,2.5rem);font-weight:600;color:#F9F6F2;line-height:1.18;margin-bottom:1.875rem;text-wrap:balance;font-family:'Fraunces',Georgia,serif;">"Tell them what you want and they will deliver amazing results"</p>
+      <a href="tel:+13522611484" style="display:inline-flex;align-items:center;gap:0.6rem;background:#C07840;color:#fff;font-size:0.875rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;padding:1rem 2.25rem;border-radius:2px;text-decoration:none;transition:background 0.25s;" onmouseover="this.style.background='#9E5E28'" onmouseout="this.style.background='#C07840'">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Book your appointment
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#1a1714;padding:5rem 5vw 2.75rem;">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div id="foot-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+      <div>
+        <div style="margin-bottom:1.375rem;">
+          <span style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:600;color:#F9F6F2;letter-spacing:-0.01em;display:block;line-height:1;">Lovely Nails</span>
+          <span style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:#C07840;font-weight:700;display:block;margin-top:4px;">Nail Studio · Ocala, FL</span>
+        </div>
+        <p style="font-size:0.9rem;line-height:1.75;color:rgba(249,246,242,0.55);max-width:30ch;margin-bottom:1.5rem;font-weight:400;">Ocala's home for precision nail care and results that last.</p>
+        <a href="tel:+13522611484" style="font-size:0.9rem;color:#C07840;text-decoration:none;display:flex;align-items:center;gap:0.5rem;font-weight:700;margin-bottom:1.5rem;" onmouseover="this.style.color='#EAD0B8'" onmouseout="this.style.color='#C07840'">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (352) 261-1484
+        </a>
+        <a href="mailto:lovelynails1484@yahoo.com" style="font-size:0.9rem;color:rgba(249,246,242,0.55);text-decoration:none;display:flex;align-items:center;gap:0.5rem;font-weight:500;margin-bottom:1.5rem;transition:color 0.2s;word-break:break-all;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.55)'">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          lovelynails1484@yahoo.com
+        </a>
+        <div style="display:flex;gap:0.75rem;">
+          <a href="https://www.facebook.com/lovelynails1484/" target="_blank" rel="noopener" class="social-link" aria-label="Lovely Nails on Facebook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.55-.14-2.84-.14C12.1 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/lovelynails_ocala/" target="_blank" rel="noopener" class="social-link" aria-label="Lovely Nails on Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div><div style="font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(249,246,242,0.4);font-weight:700;margin-bottom:1.375rem;">Pages</div><div style="display:flex;flex-direction:column;gap:0.9rem;"><a href="index.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Home</a><a href="about.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">About</a><a href="services.html" style="font-size:0.9rem;color:#C07840;text-decoration:none;font-weight:600;">Services</a><a href="gallery.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Gallery</a><a href="contact.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Contact</a></div></div>
+      <div><div style="font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(249,246,242,0.4);font-weight:700;margin-bottom:1.375rem;">Services</div><div style="display:flex;flex-direction:column;gap:0.9rem;"><a href="services.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Manicures</a><a href="services.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Pedicures</a><a href="services.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Gel &amp; Acrylic</a><a href="services.html" style="font-size:0.9rem;color:rgba(249,246,242,0.65);text-decoration:none;font-weight:500;" onmouseover="this.style.color='#C07840'" onmouseout="this.style.color='rgba(249,246,242,0.65)'">Nail Art</a></div></div>
+      <div><div style="font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(249,246,242,0.4);font-weight:700;margin-bottom:1.375rem;">Visit Us</div><p style="font-size:0.9rem;color:rgba(249,246,242,0.65);line-height:1.75;margin-bottom:1.5rem;font-weight:500;">7578 SE Maricamp Rd #112<br/>Ocala, FL 34472</p><div style="display:flex;flex-direction:column;gap:0.45rem;"><div style="display:flex;justify-content:space-between;font-size:0.825rem;font-weight:500;"><span style="color:rgba(249,246,242,0.4);">Mon – Sat</span><span style="color:rgba(249,246,242,0.75);">9 AM – 7 PM</span></div><div style="display:flex;justify-content:space-between;font-size:0.825rem;font-weight:500;"><span style="color:rgba(249,246,242,0.4);">Sunday</span><span style="color:rgba(249,246,242,0.75);">Closed</span></div></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:1.875rem;flex-wrap:wrap;gap:1rem;"><span style="font-size:0.75rem;color:rgba(249,246,242,0.3);font-weight:500;">&copy; 2026 Lovely Nails · Ocala, FL</span><span style="font-size:0.75rem;color:rgba(249,246,242,0.3);font-weight:500;">7578 SE Maricamp Rd #112 · (352) 261-1484</span></div>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+  function toggleMob(){const m=document.getElementById('mob-menu');m.classList.toggle('open');document.body.classList.toggle('no-scroll');}
+  const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
